@@ -19,6 +19,9 @@ const {
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Nécessaire pour les cookies sécurisés derrière le proxy de Render
+app.set("trust proxy", 1);
+
 // Configuration du moteur de vues
 app.set("view engine", "ejs");
 app.set("views", "./views");
