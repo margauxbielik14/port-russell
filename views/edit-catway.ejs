@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier un catway</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<h1>Modifier le catway <%= catway.catwayNumber %></h1>
+
+<form action="/catways-management/<%= catway.catwayNumber %>" method="POST">
+
+    <p>
+        <strong>Numéro :</strong>
+        <%= catway.catwayNumber %>
+    </p>
+
+    <p>
+        <strong>Type :</strong>
+        <%= catway.catwayType %>
+    </p>
+
+    <div>
+        <label for="catwayState">État</label><br>
+
+        <textarea
+            id="catwayState"
+            name="catwayState"
+            rows="5"
+            cols="50"
+            required
+        ><%= catway.catwayState %></textarea>
+    </div>
+
+    <br>
+
+    <button type="submit">
+        Enregistrer les modifications
+    </button>
+
+</form>
+
+<br>
+
+<a href="/catways-management">
+    Retour à la liste
+</a>
+
+</body>
+</html>

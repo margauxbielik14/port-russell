@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Gestion des utilisateurs</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Gestion des utilisateurs</h1>
+
+    <p>
+      Utilisateur connecté :
+      <strong><%= user.username %></strong>
+    </p>
+
+    <nav>
+      <a href="/dashboard">Tableau de bord</a>
+      <a href="/catways-management">Catways</a>
+      <a href="/reservations-management">Réservations</a>
+      <a href="/documentation">Documentation</a>
+      <a href="/logout">Se déconnecter</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>Ajouter un utilisateur</h2>
+
+      <form action="/users-management" method="POST">
+
+        <div>
+          <label for="username">
+            Nom d'utilisateur
+          </label>
+
+          <input
+            type="text"
+            id="username"
+            name="username"
+            minlength="2"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="email">
+            Adresse email
+          </label>
+
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="password">
+            Mot de passe
+          </label>
+
+          <input
+            type="password"
+            id="password"
+            name="password"
+            minlength="8"
+            required
+          >
+        </div>
+
+        <button type="submit">
+          Ajouter l'utilisateur
+        </button>
+
+      </form>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>Liste des utilisateurs</h2>
+
+      <% if (users.length === 0) { %>
+
+        <p>Aucun utilisateur.</p>
+
+      <% } else { %>
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Nom d'utilisateur</th>
+              <th>Email</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <% users.forEach((userItem) => { %>
+
+              <tr>
+                <td><%= userItem.username %></td>
+
+                <td><%= userItem.email %></td>
+
+                <td>
+                  <a href="/users-management/<%= userItem._id %>">
+                    Modifier
+                  </a>
+
+                  |
+
+                  <form
+                    action="/users-management/<%= userItem._id %>/delete"
+                    method="POST"
+                    style="display: inline;"
+                  >
+                    <button type="submit">
+                      Supprimer
+                    </button>
+                  </form>
+                </td>
+              </tr>
+
+            <% }); %>
+
+          </tbody>
+
+        </table>
+
+      <% } %>
+    </section>
+
+  </main>
+
+</body>
+
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Documentation API - Port Russell</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Documentation de l’API Port Russell</h1>
+
+    <p>
+      Cette API permet de gérer les catways, les réservations
+      et les utilisateurs de la capitainerie du port Russell.
+    </p>
+
+    <nav>
+      <a href="/">Accueil</a>
+
+      <% if (user) { %>
+        <a href="/dashboard">Tableau de bord</a>
+        <a href="/logout">Se déconnecter</a>
+      <% } %>
+    </nav>
+  </header>
+
+  <hr>
+
+  <main>
+
+    <section>
+      <h2>Informations générales</h2>
+
+      <p>
+        <strong>Adresse locale :</strong>
+        <code>http://localhost:3000</code>
+      </p>
+
+      <p>
+        Les données envoyées à l’API doivent utiliser le format JSON.
+      </p>
+
+      <p>
+        Les routes de gestion sont privées et nécessitent une
+        authentification préalable.
+      </p>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>Authentification</h2>
+
+      <h3>Connexion</h3>
+
+      <p>
+        <strong>Méthode :</strong> POST
+      </p>
+
+      <p>
+        <strong>Route :</strong>
+        <code>/login</code>
+      </p>
+
+      <p>Corps de la requête :</p>
+
+      <pre><code>{
+  "email": "margaux@test.fr",
+  "password": "MotDePasse123"
+}</code></pre>
+
+      <h3>Déconnexion</h3>
+
+      <p>
+        <strong>Méthode :</strong> GET
+      </p>
+
+      <p>
+        <strong>Route :</strong>
+        <code>/logout</code>
+      </p>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>Catways</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Méthode</th>
+            <th>Route</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>GET</td>
+            <td><code>/catways</code></td>
+            <td>Récupère tous les catways.</td>
+          </tr>
+
+          <tr>
+            <td>GET</td>
+            <td><code>/catways/:id</code></td>
+            <td>Récupère un catway par son numéro.</td>
+          </tr>
+
+          <tr>
+            <td>POST</td>
+            <td><code>/catways</code></td>
+            <td>Crée un nouveau catway.</td>
+          </tr>
+
+          <tr>
+            <td>PUT</td>
+            <td><code>/catways/:id</code></td>
+            <td>Modifie uniquement l’état d’un catway.</td>
+          </tr>
+
+          <tr>
+            <td>DELETE</td>
+            <td><code>/catways/:id</code></td>
+            <td>Supprime un catway.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Exemple de création</h3>
+
+      <pre><code>{
+  "catwayNumber": 25,
+  "catwayType": "long",
+  "catwayState": "Bon état"
+}</code></pre>
+
+      <h3>Exemple de modification</h3>
+
+      <pre><code>{
+  "catwayState": "En cours de réparation"
+}</code></pre>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>Réservations</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Méthode</th>
+            <th>Route</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>GET</td>
+            <td>
+              <code>/catways/:id/reservations</code>
+            </td>
+            <td>
+              Récupère toutes les réservations d’un catway.
+            </td>
+          </tr>
+
+          <tr>
+            <td>GET</td>
+            <td>
+              <code>
+                /catways/:id/reservations/:idReservation
+              </code>
+            </td>
+            <td>Récupère une réservation précise.</td>
+          </tr>
+
+          <tr>
+            <td>POST</td>
+            <td>
+              <code>/catways/:id/reservations</code>
+            </td>
+            <td>Crée une réservation.</td>
+          </tr>
+
+          <tr>
+            <td>PUT</td>
+            <td>
+              <code>
+                /catways/:id/reservations/:idReservation
+              </code>
+            </td>
+            <td>Modifie une réservation.</td>
+          </tr>
+
+          <tr>
+            <td>DELETE</td>
+            <td>
+              <code>
+                /catways/:id/reservations/:idReservation
+              </code>
+            </td>
+            <td>Supprime une réservation.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Exemple de création ou de modification</h3>
+
+      <pre><code>{
+  "clientName": "Marie Dupont",
+  "boatName": "Le Dauphin",
+  "startDate": "2026-08-01",
+  "endDate": "2026-08-10"
+}</code></pre>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>Utilisateurs</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Méthode</th>
+            <th>Route</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>GET</td>
+            <td><code>/users</code></td>
+            <td>Récupère tous les utilisateurs.</td>
+          </tr>
+
+          <tr>
+            <td>GET</td>
+            <td><code>/users/:email</code></td>
+            <td>Récupère un utilisateur par son email.</td>
+          </tr>
+
+          <tr>
+            <td>POST</td>
+            <td><code>/users</code></td>
+            <td>Crée un utilisateur.</td>
+          </tr>
+
+          <tr>
+            <td>PUT</td>
+            <td><code>/users/:email</code></td>
+            <td>Modifie un utilisateur.</td>
+          </tr>
+
+          <tr>
+            <td>DELETE</td>
+            <td><code>/users/:email</code></td>
+            <td>Supprime un utilisateur.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Exemple de création</h3>
+
+      <pre><code>{
+  "username": "Utilisateur Test",
+  "email": "utilisateur@test.fr",
+  "password": "MotDePasse123"
+}</code></pre>
+
+      <p>
+        Le mot de passe est chiffré avant son enregistrement et
+        n’est jamais renvoyé dans les réponses de l’API.
+      </p>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>Principaux codes HTTP</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Signification</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>200</td>
+            <td>Requête exécutée avec succès.</td>
+          </tr>
+
+          <tr>
+            <td>201</td>
+            <td>Ressource créée avec succès.</td>
+          </tr>
+
+          <tr>
+            <td>400</td>
+            <td>Données incorrectes ou invalides.</td>
+          </tr>
+
+          <tr>
+            <td>401</td>
+            <td>Utilisateur non authentifié.</td>
+          </tr>
+
+          <tr>
+            <td>404</td>
+            <td>Ressource introuvable.</td>
+          </tr>
+
+          <tr>
+            <td>409</td>
+            <td>Conflit, par exemple un email déjà utilisé.</td>
+          </tr>
+
+          <tr>
+            <td>500</td>
+            <td>Erreur interne du serveur.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+</body>
+
+</html>
